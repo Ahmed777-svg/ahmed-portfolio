@@ -52,6 +52,22 @@ const skills = [
   'Wireshark',
   'NMAP',
   'Aircrack-ng',
+  'Cisco CCNA Networking',
+  'Cisco IOS CLI',
+  'VLANs & Inter-VLAN Routing',
+  'STP & EtherChannel',
+  'OSPF & RIP',
+  'DHCP / NAT / ACLs',
+  'Network Troubleshooting',
+  'Firewalld',
+  'SELinux',
+  'LVM Storage',
+  'Systemd',
+  'System Hardening',
+  'Penetration Testing',
+  'Vulnerability Assessment',
+  'Web Security (XSS / SQLi)',
+  'Git & GitHub',
 ];
 
 const particles = Array.from({ length: 28 }, (_, index) => ({
@@ -322,28 +338,43 @@ function Portfolio() {
               <div className="eyebrow">01 / about the operator</div>
               <h2 className="section-heading">Curious by nature.<br /><em>Precise by practice.</em></h2>
             </div>
-            <p className="reveal stagger-1">I’m Ahmed Khaled Mahmoud, a Computer Science student at Benha University specializing in software engineering, Red Team operations, and Linux system administration. C++ is where I sharpen my thinking; cybersecurity is where I’m learning to apply it with responsibility.</p>
-            <p className="reveal stagger-2">I care about dependable software, readable logic, and the small decisions that make a system easier to trust. Through NTI training and the ICPC Benha Community, I’m building a practical foundation across systems, algorithms, and security.</p>
+            <p className="reveal stagger-1">I’m Ahmed Khaled Mahmoud, a Computer Science student at Benha University specializing in software engineering, Red Team operations, Linux system administration, and Cisco networking. C++ is where I sharpen my thinking; cybersecurity is where I’m learning to apply it with responsibility.</p>
+            <p className="reveal stagger-2">I care about dependable software, readable logic, and the small decisions that make a system easier to trust. Through 210 hours of NTI training (Cisco CCNA, Linux administration, professional soft skills), GDG’s Cyber Security track, and the ICPC Benha Community, I’m building a practical foundation across networks, systems, algorithms, and security.</p>
             <div className="info-strip reveal stagger-3">
               <div className="info-item"><span>Based in</span><strong>Qalyubia, Egypt</strong></div>
               <div className="info-item"><span>Education</span><strong>Benha University · CS</strong></div>
-              <div className="info-item"><span>Experience</span><strong>NTI · Linux Admin · 2026</strong></div>
+              <div className="info-item"><span>Experience</span><strong>NTI · CCNA &amp; Linux Admin · 2026</strong></div>
             </div>
             <div className="credentials-grid reveal stagger-4">
               <article className="credential-card">
                 <span>Experience</span>
+                <strong>Cisco CCNA &amp; Professional Soft Skills Trainee</strong>
+                <small>National Telecommunication Institute · Oct—Dec 2026</small>
+              </article>
+              <article className="credential-card">
+                <span>Experience</span>
                 <strong>Linux Administration Specialist Trainee</strong>
-                <small>National Telecommunication Institute · 2026</small>
+                <small>National Telecommunication Institute · Aug—Sep 2026</small>
+              </article>
+              <article className="credential-card">
+                <span>Volunteer</span>
+                <strong>Technical Core Team Member</strong>
+                <small>GDG Cyber Security · Benha</small>
               </article>
               <article className="credential-card">
                 <span>Certifications</span>
-                <strong>NTI Linux Administration · NTI Soft Skills</strong>
-                <small>Cyber Security GDG · C1 English MODLI</small>
+                <strong>NTI Cisco CCNA · NTI Linux Administration · NTI Soft Skills</strong>
+                <small>Cyber Security Bootcamp GDG · C1 English MODLI</small>
               </article>
               <article className="credential-card">
                 <span>Activity</span>
                 <strong>ICPC Benha Community</strong>
                 <small>Competitive Programmer · 2025—Present</small>
+              </article>
+              <article className="credential-card">
+                <span>Education</span>
+                <strong>Benha University</strong>
+                <small>Faculty of Computers &amp; AI · 2025—2029</small>
               </article>
             </div>
             <div className="reveal stagger-4">
