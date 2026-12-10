@@ -34,6 +34,7 @@ const queryClient = new QueryClient();
 
 const navItems = [
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
@@ -68,6 +69,73 @@ const skills = [
   'Vulnerability Assessment',
   'Web Security (XSS / SQLi)',
   'Git & GitHub',
+];
+
+const trainingStats = [
+  { value: '210', label: 'Training hours' },
+  { value: '90', label: 'Cisco CCNA' },
+  { value: '90', label: 'Linux admin' },
+  { value: '30', label: 'Soft skills' },
+];
+
+const fieldLog = [
+  {
+    id: 'LOG / 003',
+    date: 'Oct — Dec 2026',
+    status: 'Latest',
+    role: 'Cisco CCNA & Professional Soft Skills Trainee',
+    org: 'National Telecommunication Institute (NTI)',
+    meta: 'On-site · Egypt',
+    hours: '90h CCNA + 30h Soft Skills',
+    points: [
+      ['Fundamentals', 'OSI and TCP/IP models, topologies, Ethernet, MAC addressing and ARP, IPv4 addressing and subnetting.'],
+      ['Switching', 'VLANs, access/trunk ports, inter-VLAN routing, Spanning Tree Protocol, EtherChannel configuration and troubleshooting.'],
+      ['Routing', 'Static and default routing, RIP and OSPF, routing tables and packet forwarding.'],
+      ['Services & security', 'DHCP, NAT, Access Control Lists, basic network security, connectivity verification and troubleshooting.'],
+      ['Practical', 'Cisco IOS CLI, router and switch configuration, topology design and troubleshooting in simulation tools.'],
+      ['Soft skills', 'eYouth × NTI, 30 hours: communication and presentation, leadership, collaboration, critical thinking, negotiation, career readiness.'],
+    ],
+    tags: ['Cisco IOS', 'VLANs', 'OSPF', 'ACLs', 'DHCP / NAT'],
+  },
+  {
+    id: 'LOG / 002',
+    date: 'Aug — Sep 2026',
+    status: 'Completed',
+    role: 'Linux Administration Specialist Trainee',
+    org: 'National Telecommunication Institute (NTI)',
+    meta: 'Remote · Egypt',
+    hours: '90 hours',
+    points: [
+      ['Systems', 'Configured Red Hat and CentOS Enterprise systems: ACL permissions, LVM storage, online volume extension, SELinux policies and Firewalld rules.'],
+      ['Services', 'Administered SSH, SCP, NFS and Samba, with systemd daemon management, boot troubleshooting and system hardening.'],
+      ['Automation', 'Wrote shell scripts, worked with containerization environments and built automated log analysis for diagnostic auditing.'],
+    ],
+    tags: ['RHEL / CentOS', 'SELinux', 'Firewalld', 'LVM', 'systemd'],
+  },
+  {
+    id: 'LOG / 001',
+    date: 'Volunteer',
+    status: 'Ongoing',
+    role: 'Technical Core Team Member',
+    org: 'Google Developer Groups (GDG) — Cyber Security',
+    meta: 'Benha · Egypt',
+    hours: 'Cyber Security track',
+    points: [
+      ['Focus', 'Penetration testing, vulnerability assessment, web security and network analysis.'],
+      ['Web vulnerabilities', 'Cross-Site Scripting (reflected and stored), SQL injection and broken access control.'],
+      ['Labs', 'Hands-on practice on PortSwigger and TryHackMe to apply web exploitation and security concepts.'],
+      ['Tooling', 'Burp Suite, Wireshark, Nmap and Aircrack-ng.'],
+    ],
+    tags: ['Pen Testing', 'XSS / SQLi', 'Burp Suite', 'Wireshark', 'Nmap'],
+  },
+];
+
+const certifications = [
+  { name: 'Cisco CCNA Training Program', issuer: 'National Telecommunication Institute (NTI)', badge: '90h' },
+  { name: 'Linux Administration Specialist', issuer: 'National Telecommunication Institute (NTI)', badge: '90h' },
+  { name: 'Professional Soft Skills', issuer: 'eYouth in collaboration with NTI', badge: '30h' },
+  { name: 'Cyber Security Bootcamp', issuer: 'Benha University & GDG', badge: 'Bootcamp' },
+  { name: 'C1 Advanced English', issuer: 'Ministry of Defense Language Institute (MODLI)', badge: 'C1' },
 ];
 
 const particles = Array.from({ length: 28 }, (_, index) => ({
@@ -190,7 +258,7 @@ function Portfolio() {
     const onScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+      const sections = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
       const current = sections.reduce((closest, section) => {
         const element = document.getElementById(section);
         if (!element) return closest;
@@ -313,7 +381,7 @@ function Portfolio() {
             </div>
             <div className="visual-tag tag-top">[ profile.identity ]</div>
             <div className="visual-tag tag-bottom">focus: secure / useful / clear</div>
-            <div className="visual-corner">01 / 05</div>
+            <div className="visual-corner">01 / 06</div>
           </div>
         </div>
         <a className="scroll-cue" href="#about">scroll to inspect</a>
@@ -345,38 +413,6 @@ function Portfolio() {
               <div className="info-item"><span>Education</span><strong>Benha University · CS</strong></div>
               <div className="info-item"><span>Experience</span><strong>NTI · CCNA &amp; Linux Admin · 2026</strong></div>
             </div>
-            <div className="credentials-grid reveal stagger-4">
-              <article className="credential-card">
-                <span>Experience</span>
-                <strong>Cisco CCNA &amp; Professional Soft Skills Trainee</strong>
-                <small>National Telecommunication Institute · Oct—Dec 2026</small>
-              </article>
-              <article className="credential-card">
-                <span>Experience</span>
-                <strong>Linux Administration Specialist Trainee</strong>
-                <small>National Telecommunication Institute · Aug—Sep 2026</small>
-              </article>
-              <article className="credential-card">
-                <span>Volunteer</span>
-                <strong>Technical Core Team Member</strong>
-                <small>GDG Cyber Security · Benha</small>
-              </article>
-              <article className="credential-card">
-                <span>Certifications</span>
-                <strong>NTI Cisco CCNA · NTI Linux Administration · NTI Soft Skills</strong>
-                <small>Cyber Security Bootcamp GDG · C1 English MODLI</small>
-              </article>
-              <article className="credential-card">
-                <span>Activity</span>
-                <strong>ICPC Benha Community</strong>
-                <small>Competitive Programmer · 2025—Present</small>
-              </article>
-              <article className="credential-card">
-                <span>Education</span>
-                <strong>Benha University</strong>
-                <small>Faculty of Computers &amp; AI · 2025—2029</small>
-              </article>
-            </div>
             <div className="reveal stagger-4">
               <a className="social-link" data-testid="link-linkedin-about" href="https://linkedin.com/in/ahmed-khaled-28ab933b4" rel="noreferrer" target="_blank"><Linkedin size={16} /> LinkedIn <ExternalLink size={12} /></a>
               <a className="social-link" data-testid="link-github-about" href="https://github.com/Ahmed777-svg" rel="noreferrer" target="_blank"><Github size={16} /> GitHub <ExternalLink size={12} /></a>
@@ -385,11 +421,72 @@ function Portfolio() {
         </div>
       </section>
 
+      <section className="section" id="experience">
+        <div className="container-wide">
+          <div className="log-header reveal">
+            <div>
+              <div className="eyebrow">02 / field log</div>
+              <h2 className="section-heading">Where learning<br /><em>became practice.</em></h2>
+            </div>
+            <div className="log-stats" aria-label="Training summary">
+              {trainingStats.map((stat) => <div className="log-stat" key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+            </div>
+          </div>
+          <div className="log-layout">
+            <div className="log-timeline">
+              {fieldLog.map((entry, index) => (
+                <article className={`log-entry reveal stagger-${Math.min(index + 1, 3)}`} key={entry.id}>
+                  <span className="log-node" aria-hidden="true" />
+                  <div className="log-card glass">
+                    <div className="log-top">
+                      <span className="log-date">{entry.date}</span>
+                      <span className="log-status">{entry.status}</span>
+                    </div>
+                    <h3 className="log-role">{entry.role}</h3>
+                    <div className="log-org">{entry.org} · {entry.meta}</div>
+                    <span className="log-hours">{entry.hours}</span>
+                    <ul className="log-points">
+                      {entry.points.map(([label, text]) => <li key={label}><strong>{label}</strong> {text}</li>)}
+                    </ul>
+                    <div className="project-tags">{entry.tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <aside className="log-side">
+              <article className="side-card glass reveal stagger-1">
+                <span className="side-label">Education</span>
+                <h3 className="side-title">Benha University</h3>
+                <div className="side-meta">Faculty of Computers &amp; Artificial Intelligence<br />Sep 2025 — Jun 2029 · Benha, Egypt</div>
+              </article>
+              <article className="side-card glass reveal stagger-2">
+                <span className="side-label">Certifications</span>
+                <ul className="cert-list">
+                  {certifications.map((cert) => (
+                    <li className="cert-item" key={cert.name}>
+                      <CheckCircle2 size={15} />
+                      <div><div className="cert-name">{cert.name}</div><div className="cert-issuer">{cert.issuer}</div></div>
+                      <span className="cert-badge">{cert.badge}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <article className="side-card glass reveal stagger-3">
+                <span className="side-label">Activity</span>
+                <h3 className="side-title">ICPC Benha Community</h3>
+                <div className="side-meta">Competitive Programmer · 2025 — Present</div>
+                <p className="side-copy">Algorithmic problem-solving contests, competitive programming training and peer code analysis on Codeforces.</p>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section className="section skills-section" id="skills">
         <div className="container-wide skills-layout">
           <div>
             <div className="reveal">
-              <div className="eyebrow">02 / working toolkit</div>
+              <div className="eyebrow">03 / working toolkit</div>
               <h2 className="section-heading">The stack is a<br /><em>way of thinking.</em></h2>
               <p className="section-copy" style={{ marginTop: '1.5rem' }}>A practical mix of systems programming, web fundamentals, and the tools that help me see a system from both sides.</p>
             </div>
@@ -405,7 +502,7 @@ function Portfolio() {
         <div className="container-wide">
           <div className="projects-header reveal">
             <div>
-              <div className="eyebrow">03 / selected builds</div>
+              <div className="eyebrow">04 / selected builds</div>
               <h2 className="section-heading">Small systems.<br /><em>Serious intent.</em></h2>
             </div>
             <span className="mono" style={{ color: 'var(--ink-soft)', fontSize: '.68rem' }}>projects.log // 01—03</span>
@@ -442,7 +539,7 @@ function Portfolio() {
         <div className="container-wide contact-grid">
           <div className="contact-aside">
             <div className="reveal">
-              <div className="eyebrow">04 / open channel</div>
+              <div className="eyebrow">05 / open channel</div>
               <h2 className="section-heading">Have a problem<br /><em>worth solving?</em></h2>
               <p className="section-copy">Tell me what you’re working on, what is unclear, or what needs to be made more dependable. I read every message.</p>
             </div>
